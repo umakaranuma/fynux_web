@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
+import SiteEffects from "@/components/SiteEffects";
+import { siteConfig } from "@/config/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,8 +15,16 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Fynux - Innovating the Future",
-  description: "Fynux is a premier technology company delivering cutting-edge solutions for the modern world.",
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  openGraph: {
+    siteName: siteConfig.name,
+    description: siteConfig.description,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -23,8 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable}`}>
+      <body>
+        <SiteEffects>{children}</SiteEffects>
+      </body>
     </html>
   );
 }

@@ -51,7 +51,7 @@ export default function IndustriesSection() {
             transition={{ delay: 0.1 }}
             className={styles.sectionSubtitle}
           >
-            Tailored digital platforms designed specifically for your sector's unique challenges.
+            Tailored digital platforms designed specifically for your sector&apos;s unique challenges.
           </motion.p>
         </div>
         
@@ -63,6 +63,7 @@ export default function IndustriesSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.5 }}
+              data-spotlight
               className={styles.industryCard}
             >
               <div className={styles.industryHeader}>

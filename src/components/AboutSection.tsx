@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import styles from "./components.module.css";
-import { Layers, Zap, Globe, ShieldCheck, Smartphone, Terminal, Server, Database, Cog } from "lucide-react";
+import { Layers, Globe, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 const qualityStandards = [
@@ -61,14 +61,14 @@ export default function AboutSection() {
               <p className={styles.aboutSubtitle}>Where Logic Meets Imagination</p>
             </div>
             <div className={styles.aboutText}>
-              <p>At Fynux, we don't just write code—we engineer scalable, production-grade software ecosystems designed to fuel business growth. Founded by a Senior Software Engineer with a rich background in mobile system design and relational database architecture, our agency bridges the gap between complex enterprise logic and exceptional user experiences.</p>
+              <p>At Fynux, we don&apos;t just write code—we engineer scalable, production-grade software ecosystems designed to fuel business growth. Founded by a Senior Software Engineer with a rich background in mobile system design and relational database architecture, our agency bridges the gap between complex enterprise logic and exceptional user experiences.</p>
               <p>We specialize in crafting high-performance cross-platform mobile applications and robust full-stack architectures. Our foundational development philosophy is rooted in Clean Architecture, SOLID principles, and modular design. This ensures that every line of code we deliver is maintainable, secure, and built to scale alongside your business.</p>
             </div>
           </motion.div>
         </div>
 
         {/* Trust & Quality Standards */}
-        <div className={styles.whyPartnerWrap} id="tech-stack">
+        <div className={styles.whyPartnerWrap} id="standards">
           <motion.h3 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +85,8 @@ export default function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className={styles.whyCard}
+                data-spotlight
+              className={styles.whyCard}
               >
                 <div className={styles.whyIcon}>{item.icon}</div>
                 <h4 className={styles.whyTitle}>{item.title}</h4>
@@ -105,7 +106,7 @@ export default function AboutSection() {
         >
           <p>From complex e-commerce storefronts with secure payment rails to real-time communication tools and workflow management engines, we turn ambitious digital ideas into reliable enterprise solutions.</p>
           <Link href="#contact" className="btn btn-primary">
-            Let's build something built to last
+            Let&apos;s build something built to last
           </Link>
         </motion.div>
 

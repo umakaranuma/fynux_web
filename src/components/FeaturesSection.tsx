@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import styles from "./components.module.css";
-import { Smartphone, Server, ShoppingCart, Workflow, CheckCircle2 } from "lucide-react";
+import { Smartphone, Server, ShoppingCart, Workflow } from "lucide-react";
 
 const features = [
   {
@@ -78,7 +79,7 @@ export default function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15, duration: 0.5 }}
-              whileHover={{ y: -5 }}
+              data-spotlight
               className={styles.featureCard}
               style={{ paddingBottom: '4.5rem' }} // Space for the arrow button
             >
@@ -97,11 +98,11 @@ export default function FeaturesSection() {
                 ))}
               </ul>
               
-              <div className={styles.cardArrowBtn}>
+              <Link href="#contact" className={styles.cardArrowBtn} aria-label={`Enquire about ${feature.title}`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </div>

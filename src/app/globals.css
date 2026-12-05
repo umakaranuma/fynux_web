@@ -16,6 +16,9 @@
   --border-color: rgba(255, 255, 255, 0.06);
   --glass-bg: rgba(32, 43, 69, 0.6);
   --glass-border: rgba(255, 255, 255, 0.05);
+  --nav-bg: rgba(20, 28, 47, 0.88);
+  --dot-color: rgba(255, 255, 255, 0.04);
+  --map-land: #66728f;
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #55C1D9, #4A7AFF);
@@ -26,7 +29,7 @@
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
-  --spacing-xl: 8rem;
+  --spacing-xl: 7rem;
 
   /* Typography */
   --font-body: var(--font-inter), sans-serif;
@@ -59,6 +62,11 @@
     --border-color: rgba(0, 0, 0, 0.1);
     --glass-bg: rgba(255, 255, 255, 0.8);
     --glass-border: rgba(0, 0, 0, 0.05);
+    --text-muted: #64748b;
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --dot-color: rgba(15, 23, 42, 0.05);
+    --map-land: #a3b0c4;
+    --brand-primary: #0e7490;
   }
 }
 
@@ -79,7 +87,7 @@ body {
   flex-direction: column;
   color: var(--text-primary);
   background-color: var(--background-base);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 2px, transparent 2px);
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
   background-size: 50px 50px;
   background-position: 0 0;
   font-family: var(--font-body);
@@ -186,3 +194,118 @@ h1, h2, h3, h4, h5, h6 {
 .stagger-1 { animation-delay: 0.1s; opacity: 0; }
 .stagger-2 { animation-delay: 0.2s; opacity: 0; }
 .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* Keep anchored sections clear of the fixed navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+a.btn-primary:hover {
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 3rem;
+    --spacing-xl: 4.5rem;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Motion ---------- */
+.page-enter {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: pageIn 0.45s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  background: var(--gradient-primary);
+  transform-origin: 0 50%;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(74, 122, 255, 0.4);
+  cursor: pointer;
+}
+
+/* Soft light that follows the pointer across cards */
+div[data-spotlight]:hover {
+  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(85, 193, 217, 0.14), transparent 65%);
+}
+
+/* Light sweep across primary buttons */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 130%;
+  transition: left 0.7s ease;
+}

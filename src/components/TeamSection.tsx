@@ -37,6 +37,7 @@ export default function TeamSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.5 }}
+              data-spotlight
               className={styles.teamCard}
             >
               <div className={styles.teamIconGlow}></div>
