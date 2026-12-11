@@ -1,0 +1,76 @@
+/* The app's own colours (lib/kural/kural_theme.dart). */
+body {
+  margin: 0;
+  background: #f4f7f9;
+  color: #101c2b;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1,
+h2,
+h3 {
+  color: #0b736e;
+  line-height: 1.25;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  margin-top: 2.25rem;
+}
+
+a {
+  color: #0b736e;
+}
+
+.date {
+  margin-top: 0;
+  color: #52637a;
+}
+
+.summary {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-left: 4px solid #0b736e;
+  border-radius: 0.5rem;
+}
+
+.icon {
+  display: block;
+  border-radius: 1.25rem;
+}
+
+footer {
+  margin-top: 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0b1423;
+    color: #f5f8fb;
+  }
+
+  h1,
+  h2,
+  h3,
+  a {
+    color: #59d2cc;
+  }
+
+  .date {
+    color: #9fb1c4;
+  }
+
+  .summary {
+    background: #142236;
+    border-left-color: #59d2cc;
+  }
+}
